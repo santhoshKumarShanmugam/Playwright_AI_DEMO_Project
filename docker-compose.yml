@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  automation-tests:
+    build: .
+    container_name: playwright-bdd-tests
+    environment:
+      - BASE_URL=https://www.saucedemo.com/
+      - BROWSER=chromium
+      - HEADLESS=True
+      - TIMEOUT=30000
+      - USERNAME=standard_user
+      - PASSWORD=secret_sauce
+      - LOG_LEVEL=INFO
+      - TAKE_SCREENSHOT_ON_FAILURE=True
+    volumes:
+      - ./reports:/app/reports
+      - ./logs:/app/logs
+    networks:
+      - automation-network
+
+  allure-reporter:
+    image: frankescobar/allure-docker-service:2.13.10
+    container_name: allure-reporter
+    ports:
+      - "4040:4040"
+    volumes:
+      - ./reports/allure-results:/app/allure-results
+      - ./reports/allure-reports:/app/default-reports
+    networks:
+      - automation-network
+
+networks:
+  automation-network:
+    driver: bridge

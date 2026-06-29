@@ -1,0 +1,91 @@
+# .gitignore for Python Playwright BDD Framework
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+
+# Reports and artifacts
+reports/
+logs/
+screenshots/
+allure-results/
+allure-history/
+.allure/
+html-report/
+
+# Virtual environments
+venv/
+ENV/
+env/
+.env
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+
+# OS files
+.DS_Store
+Thumbs.db
+.env.local
+
+# Playwright
+.auth/
+test-results/
+playwright-report/
+
+# Dependencies
+node_modules/
+
+# Logs
+*.log
+logs/
+#json2
+.json
+#allure report
+allure-report/
+#test
+*.txt
